@@ -1,32 +1,32 @@
 ﻿version: '3.8'
 
 services:
-  supa-db:
-    image: nw/supa.db:1.0.0
-    build:
-      context: ./Supa.db
-      dockerfile: Dockerfile
-    container_name: supa-db
-    environment:
-      - POSTGRES_PASSWORD=postgres
-      - JWT_SECRET=super-secret-jwt-token-with-at-least-32-characters-long
-      - ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyAgCiAgICAicm9sZSI6ICJhbm9uIiwKICAgICJpc3MiOiAic3VwYWJhc2UtZGVtbyIsCiAgICAiaWF0IjogMTY0MTc2OTIwMCwKICAgICJleHAiOiAxNzk5NTM1NjAwCn0.dc_X5iR_VP_qT0zsiyj_I_OZ2T9FtRU2BBNWN8Bu4GE
-      - SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyAgCiAgICAicm9sZSI6ICJzZXJ2aWNlX3JvbGUiLAogICAgImlzcyI6ICJzdXBhYmFzZS1kZW1vIiwKICAgICJpYXQiOiAxNjQxNzY5MjAwLAogICAgImV4cCI6IDE3OTk1MzU2MDAKfQ.DaYlNEoUrrEn2Ig7tqibS-PHK5vgusbcbo7X36XVt4Q
-      - ADMIN_API_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoic3VwYWJhc2VfYWRtaW4iLCJpc3MiOiJzdXBhYmFzZS1kZW1vIiwiaWF0IjoxNjQxNzY5MjAwLCJleHAiOjE3OTk1MzU2MDB9.Y9mSNVuTw2TdfryoaqM5wySvwQemGGWfSe9ixcklVfM
-      - DATA_VOLUME_MOUNTPOINT=/data
-      - MACHINE_TYPE=shared_cpu_1x_512m
-    ports:
-      - "5432:5432"
-      - "8443:8443"
-      - "3000:3000"
-      - "8000:8000"
-      - "3001:3001"
-      - "3006:3006"
-      - "9187:9187"
-      - "9999:9999"
-      - "8085:8085"
-    volumes:
-      - ./arq_data:/var/lib/postgresql/data
+  # supa-db:
+  #   image: nw/supa.db:1.0.0
+  #   build:
+  #     context: ./Supa.db
+  #     dockerfile: Dockerfile
+  #   container_name: supa-db
+  #   environment:
+  #     - POSTGRES_PASSWORD=postgres
+  #     - JWT_SECRET=super-secret-jwt-token-with-at-least-32-characters-long
+  #     - ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyAgCiAgICAicm9sZSI6ICJhbm9uIiwKICAgICJpc3MiOiAic3VwYWJhc2UtZGVtbyIsCiAgICAiaWF0IjogMTY0MTc2OTIwMCwKICAgICJleHAiOiAxNzk5NTM1NjAwCn0.dc_X5iR_VP_qT0zsiyj_I_OZ2T9FtRU2BBNWN8Bu4GE
+  #     - SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyAgCiAgICAicm9sZSI6ICJzZXJ2aWNlX3JvbGUiLAogICAgImlzcyI6ICJzdXBhYmFzZS1kZW1vIiwKICAgICJpYXQiOiAxNjQxNzY5MjAwLAogICAgImV4cCI6IDE3OTk1MzU2MDAKfQ.DaYlNEoUrrEn2Ig7tqibS-PHK5vgusbcbo7X36XVt4Q
+  #     - ADMIN_API_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoic3VwYWJhc2VfYWRtaW4iLCJpc3MiOiJzdXBhYmFzZS1kZW1vIiwiaWF0IjoxNjQxNzY5MjAwLCJleHAiOjE3OTk1MzU2MDB9.Y9mSNVuTw2TdfryoaqM5wySvwQemGGWfSe9ixcklVfM
+  #     - DATA_VOLUME_MOUNTPOINT=/data
+  #     - MACHINE_TYPE=shared_cpu_1x_512m
+  #   ports:
+  #     - "5432:5432"
+  #     - "8443:8443"
+  #     - "3000:3000"
+  #     - "8000:8000"
+  #     - "3001:3001"
+  #     - "3006:3006"
+  #     - "9187:9187"
+  #     - "9999:9999"
+  #     - "8085:8085"
+  #   volumes:
+  #     - ./arq_data:/var/lib/postgresql/data
 
   nwapi-app:
     image: nwerp-api:1.0.0

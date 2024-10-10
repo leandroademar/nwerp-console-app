@@ -73,7 +73,7 @@ foreach (var jobName in jobsToRun)
 var app = builder.Build();
 SwaggerBuilderExtensions.UseSwagger(app);
 SwaggerUIBuilderExtensions.UseSwaggerUI(app);
-
+app.UseAuthorization();
 HangfireApplicationBuilderExtensions.UseHangfireDashboard(app, "/hangfire", new DashboardOptions
 {
     Authorization = new[] { new HangFireDashboard.MyAuthorizationFilter() }
