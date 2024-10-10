@@ -1,40 +1,18 @@
 using Hangfire;
 using Hangfire.Console;
-using Hangfire.Server;
-using Microsoft.Data.SqlClient;
-using nwErp.Api.Persistencia;
-using nwErp.Api.Entidades.DTOs;
-using Dapper;
-using ExportadorNFCe.XMLNFe;
-using System.Xml;
-using nwErp.Api.Configuration;
-using System.Globalization;
+using Microsoft.Extensions.Hosting;
 using nwErp.Api.Services;
+using System;
+using System.Threading;
+using System.Threading.Tasks;
+using nwErp.Api.Configuration;
 
 namespace nwErp.Api.Jobs
 {
-
     public class JobTerrazzoMogo : IHostedService
     {
-        private readonly string connectionTerrazzo;
-        private readonly string connectionWinthor;
-        private readonly IConfiguration _configuration;
-        private readonly IPersistencia _persistencia;
-        private PCFECHAMENTOMOVCX _pcmovcx;
-        private PCPEDCECF _pedidoExistente;
-        private List<PCPEDIECF> _pcpediecf = new List<PCPEDIECF>();
-        private List<PCPEDCCANCECF> _pcpedccancecf = new List<PCPEDCCANCECF>();
-        private List<PCPEDICANCECF> _pcpedicancecf = new List<PCPEDICANCECF>();
-        private List<PCPRESTECF> _pcprestecf = new List<PCPRESTECF>();
-        private List<PCORIGEMPRECOECF> _origempreco = new List<PCORIGEMPRECOECF>();
-        private List<PCDOCELETRONICOECF> _documento = new List<PCDOCELETRONICOECF>();
-
-        public JobTerrazzoMogo(IConfiguration configuration, IPersistencia persistencia)
+        public JobTerrazzoMogo()
         {
-            _configuration = configuration;
-            _persistencia = persistencia;
-            connectionTerrazzo = _configuration.GetConnectionString("SqlServerConnection");
-            connectionWinthor = _configuration.GetConnectionString("OracleDbConnection");
         }
 
         public Task StartAsync(CancellationToken cancellationToken)
@@ -51,20 +29,23 @@ namespace nwErp.Api.Jobs
 
         public static void Configure()
         {
-            UtilidadeLogConsole.LogConsole("Iniciando processo de criação de estrutura no HangFire", nameof(Configure), UtilidadeLogConsole.TipoMensagem.Atencao);
+            UtilidadeLogConsole.LogConsole("Iniciando processo de criação de estrutura no HangFire", nameof(Configure),
+                UtilidadeLogConsole.TipoMensagem.Atencao);
             CriarTasksJobs();
-            UtilidadeLogConsole.LogConsole("Estrutura do HangFire criada com sucesso!", nameof(Configure), UtilidadeLogConsole.TipoMensagem.Sucesso);
+            UtilidadeLogConsole.LogConsole("Estrutura do HangFire criada com sucesso!", nameof(Configure),
+                UtilidadeLogConsole.TipoMensagem.Sucesso);
         }
 
         public static void CriarTasksJobs()
         {
-            RecurringJob.AddOrUpdate<BuscaControleCx>("Integrar ControleCx", x => x.GetControleCxAsync(null, CancellationToken.None), Cron.Hourly(20), TimeZoneInfo.Local);
-            
-            
-            
-            //RecurringJob.AddOrUpdate<JobTerrazzoMogo>("Integrar Notafiscal - Fila", x => x.GetNotasFiscaisAsync(null, CancellationToken.None), Cron.Hourly(2), TimeZoneInfo.Local);
+            RecurringJob.AddOrUpdate<BuscaControleCx>("Integrar ControleCx",
+                x => x.GetControleCxAsync(JobCancellationToken.Null), // Hangfire injeta o CancellationToken
+                Cron.Hourly(20),
+                TimeZoneInfo.Local);
         }
-
+    }
+}
+//RecurringJob.AddOrUpdate<JobTerrazzoMogo>("Integrar Notafiscal - Fila", x => x.GetNotasFiscaisAsync(null, CancellationToken.None), Cron.Hourly(2), TimeZoneInfo.Local);
 
         // public async Task GetNotasFiscaisAsync(PerformContext context, CancellationToken cancellationToken)
         // {
@@ -705,6 +686,3 @@ namespace nwErp.Api.Jobs
         //         return null;
         //     return @string.ToString();
         // }
-
-    }
-}
