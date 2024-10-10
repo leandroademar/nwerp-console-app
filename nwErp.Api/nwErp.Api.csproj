@@ -28,11 +28,6 @@
         <PackageReference Include="System.Runtime.Caching" Version="8.0.0" />
         <PackageReference Include="System.Xml.XmlSerializer" Version="4.3.0" />
     </ItemGroup>
-
-
-    <ItemGroup>
-      <Folder Include="Services\" />
-    </ItemGroup>
     
     <ItemGroup>
       <Folder Include="Script\*.sql">

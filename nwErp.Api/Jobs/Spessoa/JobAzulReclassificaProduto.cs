@@ -1,6 +1,6 @@
 namespace nwErp.Api.Jobs;
 
-public class JobTerrazzoValidarIntegracoes : IHostedService
+public class JobAzulReclassificaProduto : IHostedService
 {
     /*  Integração Winthor Azul Atacarejo x Terrazzo
         

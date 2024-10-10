@@ -28,7 +28,7 @@ ServiceCollectionServiceExtensions.AddSingleton<DbSessionTerrazzo>(builder.Servi
 ServiceCollectionServiceExtensions.AddSingleton<DbSessionWinthor>(builder.Services);
 
 // Registrar IPersistencia como Singleton
-ServiceCollectionServiceExtensions.AddSingleton(builder.Services, provider => 
+ServiceCollectionServiceExtensions.AddTransient(builder.Services, provider => 
 {
     var configuration = ServiceProviderServiceExtensions.GetRequiredService<IConfiguration>(provider);
     var connectionString = ConfigurationExtensions.GetConnectionString(configuration, "OracleDbConnection");
